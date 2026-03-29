@@ -28,3 +28,44 @@ Check the installation in a terminal:
 ```bash
 java -version
 mvn -version
+```
+
+You should see Java 17+ and Maven 3.8+ in the output.
+
+## Run locally
+
+1. **Get the project** — clone the repository (or download and extract the archive), then open a terminal in the project root (the folder that contains `pom.xml`).
+
+   ```bash
+   git clone https://github.com/avocenzuk/Doctor-Shift-Scheduling-System.git
+   cd Doctor-Shift-Scheduling-System
+   ```
+
+2. **Graphical UI (JavaFX)** — from the project root, run:
+
+   ```bash
+   mvn javafx:run
+   ```
+
+   The first run may take a few minutes while Maven downloads dependencies.
+
+3. **Console mode** — text menu without a GUI:
+
+   ```bash
+   mvn exec:java -Pconsole
+   ```
+
+   This passes `--console` to the application (see `pom.xml` profile `console`).
+
+### Data files
+
+The app reads and writes JSON under a `data/` directory **relative to the current working directory**. Always start the commands above from the project root so `data/dataset.json` and `data/last_planning.json` are created next to `pom.xml`. If `dataset.json` is missing, a demo dataset is generated automatically.
+
+### Build and tests (optional)
+
+```bash
+mvn clean package    # compile, run unit tests, build JAR under target/
+mvn test             # tests only
+```
+
+For day-to-day use, `mvn javafx:run` is enough; the JAR is a plain manifest JAR — running the desktop UI is still easiest via the JavaFX Maven goal above.
