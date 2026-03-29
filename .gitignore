@@ -1,0 +1,30 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+*.swp
+*.swo
+
+# Java
+*.class
+*.jar
+*.war
+*.log
+hs_err_pid*
+
+# Application local data
+data/
+
+# OS
+.DS_Store
+Thumbs.db
